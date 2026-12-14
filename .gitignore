@@ -1,12 +1,22 @@
 # Emacs runtime & cache files
+.cache/
 auto-save-list/
 eln-cache/
 elpa/
 eshell/
+org-persist/
 tree-sitter/
 tramp
+tutorial/
+url/
 
-# Local state & history
+# Local packages & EAF
+eaf/
+site-lisp/
+
+# Local state, history & machine-specific customizations
+custom.el
+.lsp-session-v1
 *.eld
 *.eld~
 history
