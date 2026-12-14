@@ -71,46 +71,6 @@
   :config
   (evil-collection-init))
 
-;; 空格键（SPC）语义菜单（Normal / Visual 模式下配合 which-key 使用）
-(with-eval-after-load 'evil
-  (defvar-keymap my/file-map
-    "f" #'find-file
-    "r" #'recentf-open
-    "s" #'save-buffer
-    "d" #'dired)
-
-  (defvar-keymap my/buffer-map
-    "b" #'switch-to-buffer
-    "d" #'kill-current-buffer)
-
-  (defvar-keymap my/window-map
-    "v" #'split-window-right
-    "s" #'split-window-below
-    "d" #'delete-window
-    "o" #'delete-other-windows
-    "h" #'evil-window-left
-    "j" #'evil-window-down
-    "k" #'evil-window-up
-    "l" #'evil-window-right)
-
-  (defvar-keymap my/org-map
-    "a" #'org-agenda
-    "c" #'org-capture
-    "t" #'org-todo
-    "n" #'org-add-note
-    "s" #'org-schedule
-    "d" #'org-deadline
-    "q" #'org-set-tags-command
-    "$" #'org-archive-subtree)
-
-  (defvar-keymap my/leader-map
-    "f" (cons "+file" my/file-map)
-    "b" (cons "+buffer" my/buffer-map)
-    "w" (cons "+window" my/window-map)
-    "o" (cons "+org" my/org-map))
-
-  (evil-define-key '(normal visual) 'global (kbd "SPC") my/leader-map))
-
 ;;; ============================================================
 ;;; 5. Completion, LSP (Eglot) & TRAMP
 ;;; ============================================================
