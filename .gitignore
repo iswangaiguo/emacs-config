@@ -5,6 +5,7 @@ eln-cache/
 elpa/
 eshell/
 org-persist/
+server/
 tree-sitter/
 tramp
 tutorial/
