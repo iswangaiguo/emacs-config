@@ -15,6 +15,9 @@
 (column-number-mode 1)
 (recentf-mode 1)
 (fido-vertical-mode 1)
+(when (fboundp 'which-key-mode)
+  (setq which-key-idle-delay 0.5)
+  (which-key-mode 1))
 (put 'dired-find-alternate-file 'disabled nil)
 
 ;; Keep custom-set-variables out of init.el
