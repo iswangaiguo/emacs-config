@@ -1,0 +1,21 @@
+# Emacs runtime & cache files
+auto-save-list/
+eln-cache/
+elpa/
+eshell/
+tree-sitter/
+tramp
+
+# Local state & history
+*.eld
+*.eld~
+history
+places
+recentf
+bookmarks
+
+# Backup & lock files
+*~
+\#*#
+.\#*
+.DS_Store
