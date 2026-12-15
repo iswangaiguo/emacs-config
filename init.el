@@ -54,6 +54,9 @@
 ;; 按 M-x 搜命令或 C-x C-f 找文件时，候选项会竖着排列，且支持模糊输入筛选
 (fido-vertical-mode 1)
 
+;; 分屏布局撤销/重做：C-c ← 恢复上一个分屏布局，C-c → 前进
+(winner-mode 1)
+
 ;; 按键提示插件 which-key（Emacs 30+ 已内置）：
 ;; 先用 fboundp 检查当前 Emacs 是否自带/安装了 which-key-mode，避免旧版本报错
 (when (fboundp 'which-key-mode)
@@ -100,7 +103,16 @@
   ;; 解决 Windows 下 M-x shell / project-shell 中文输出乱码：
   ;; 普通文件读写依然保持 UTF-8，仅在与 Windows cmd / cmdproxy 进程通信时使用 GBK 编码
   (modify-coding-system-alist 'process "[cC][mM][dD][pP][rR][oO][xX][yY]" '(gbk-dos . gbk-dos))
-  (modify-coding-system-alist 'process "[cC][mM][dD]\\(\\.exe\\)?\\'" '(gbk-dos . gbk-dos)))
+  (modify-coding-system-alist 'process "[cC][mM][dD]\\(\\.exe\\)?\\'" '(gbk-dos . gbk-dos))
+
+  ;; 退出 Evil 插入模式或进入底部命令输入区（minibuffer）时，自动将 Windows 输入法切回英文，
+  ;; 避免中文输入法在 Normal 模式和快捷键下误触
+  (defun my/windows-ime-to-english ()
+    "将 Windows 原生 IME 切换为英文状态。"
+    (when (fboundp 'w32-set-ime-open-status)
+      (w32-set-ime-open-status nil)))
+  (add-hook 'evil-insert-state-exit-hook #'my/windows-ime-to-english)
+  (add-hook 'minibuffer-setup-hook #'my/windows-ime-to-english))
 
 ;; --- macOS 平台专属配置 ---
 ;; macOS 在 Emacs 中的系统标识是 'darwin
